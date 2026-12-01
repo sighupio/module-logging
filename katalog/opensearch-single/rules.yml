@@ -21,7 +21,7 @@ spec:
           labels:
             severity: critical
           annotations:
-            description: 'OpenSearch Cluster status is Red, cluster: {{ $labels.cluster }})'
+            description: 'OpenSearch Cluster status is Red, cluster: {{ $labels.cluster }}'
             doc: "OpenSearch Cluster status is Red in the last 30 minutes."
         - alert: OpenSearchClusterYellow
           expr: elasticsearch_cluster_health_status{color="yellow"} == 1
@@ -29,7 +29,7 @@ spec:
           labels:
             severity: warning
           annotations:
-            description: 'OpenSearch Cluster status is Yellow, cluster: {{ $labels.cluster }})'
+            description: 'OpenSearch Cluster status is Yellow, cluster: {{ $labels.cluster }}'
             doc: "OpenSearch Cluster status is Yellow in the last 30 minutes."
         - alert: OpenSearchNumberOfRelocationShards
           expr: elasticsearch_cluster_health_relocating_shards > 0
@@ -37,8 +37,8 @@ spec:
           labels:
             severity: warning
           annotations:
-            description: 'Number of relocationg shards in the last 30 min: {{ $value }} in the cluster: {{ $labels.cluster }}'
-            doc: "Number of relocation shards for 30 min"
+            description: 'Number of relocating shards in the last 30 min: {{ $value }} in the cluster: {{ $labels.cluster }}'
+            doc: "Number of relocating shards for 30 min"
         - alert: OpenSearchNumberOfInitializingShards
           expr: elasticsearch_cluster_health_initializing_shards > 0
           for: 30m
