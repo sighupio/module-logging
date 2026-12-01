@@ -38,7 +38,7 @@ spec:
             severity: warning
           annotations:
             description: 'Number of relocating shards in the last 30 min: {{ $value }} in the cluster: {{ $labels.cluster }}'
-            doc: "Number of relocation shards for 30 min"
+            doc: "Number of relocating shards for 30 min"
         - alert: OpenSearchNumberOfInitializingShards
           expr: elasticsearch_cluster_health_initializing_shards > 0
           for: 30m
