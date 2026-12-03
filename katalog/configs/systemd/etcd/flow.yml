@@ -15,6 +15,6 @@ spec:
   match:
     - select:
         labels:
-          app.kubernetes.io/instance: systemd-docker-etcd-tailer
+          app.kubernetes.io/instance: systemd-etcd-host-tailer
   localOutputRefs:
     - systemd-etcd
