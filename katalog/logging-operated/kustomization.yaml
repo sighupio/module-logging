@@ -8,6 +8,7 @@ resources:
   - errors-cluster-output.yml
   - dashboards
   - fluentd-fluentbit.yml
+  - prometheusrules.yaml
 namespace: logging
 generatorOptions:
   disableNameSuffixHash: true
