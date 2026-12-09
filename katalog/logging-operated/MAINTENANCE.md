@@ -22,3 +22,11 @@ For logging-operator v6.8.0, use the following compatible versions:
 ## Grafana Dashboard
 
 The included Grafana dashboard has been taken from: <https://raw.githubusercontent.com/kube-logging/logging-operator/master/config/dashboards/logging-dashboard.json>
+
+## Alerts
+
+The Logging operator creates the default fluentd alerts (`prometheusRules: true` in [`fluentd-fluentbit.yml`](fluentd-fluentbit.yml)).
+
+[`prometheusrules.yaml`](prometheusrules.yaml) adds `LoggingRecordsToErrorOutput` for a case those alerts miss: a record that OpenSearch rejects (for example a mapping conflict) raises no error, so `fluentd_output_status_num_errors` does not move and `FluentdOutputError` stays quiet. fluentd sends the record, like records rejected by a parser filter, to the [`errors`](errors-cluster-output.yml) ClusterOutput instead.
+
+The rule matches `plugin_id="main-fluentd-error"`, the id the operator gives to the `errorOutputRef` output. If an operator upgrade changes that id, update the rule.
