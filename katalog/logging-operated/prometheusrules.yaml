@@ -1,0 +1,24 @@
+# Copyright (c) 2017-present SIGHUP s.r.l All rights reserved.
+# Use of this source code is governed by a BSD-style
+# license that can be found in the LICENSE file.
+
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  labels:
+    prometheus: k8s
+    role: alert-rules
+  name: logging-error-output-rules
+spec:
+  groups:
+    - name: logging-error-output
+      rules:
+        - alert: LoggingRecordsToErrorOutput
+          expr: 'sum(increase(fluentd_output_status_emit_records{plugin_id="main-fluentd-error"}[15m])) > 0'
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: Fluentd sent records to the errors output
+            description: "An output or a filter rejected records (for example an OpenSearch mapping conflict, or a line that a parser filter cannot parse) and fluentd sent them to the errors ClusterOutput, the errors bucket in MinIO. Records rejected by an output are not in the log storage, while a parser filter with reserve_data still sends the record there. The bucket deletes them after 7 days. Check the fluentd logs and the errors bucket."

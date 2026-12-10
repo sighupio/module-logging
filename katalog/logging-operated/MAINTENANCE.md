@@ -22,3 +22,9 @@ For logging-operator v6.8.0, use the following compatible versions:
 ## Grafana Dashboard
 
 The included Grafana dashboard has been taken from: <https://raw.githubusercontent.com/kube-logging/logging-operator/master/config/dashboards/logging-dashboard.json>
+
+## Alerts
+
+These alerts are custom-made for this module, there is no upstream to update them from. Keep them when upgrading:
+
+- [`prometheusrules.yaml`](prometheusrules.yaml): `LoggingRecordsToErrorOutput`
