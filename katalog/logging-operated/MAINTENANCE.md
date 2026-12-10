@@ -25,8 +25,6 @@ The included Grafana dashboard has been taken from: <https://raw.githubuserconte
 
 ## Alerts
 
-The Logging operator creates the default fluentd alerts (`prometheusRules: true` in [`fluentd-fluentbit.yml`](fluentd-fluentbit.yml)).
+These alerts are custom-made for this module, there is no upstream to update them from. Keep them when upgrading:
 
-[`prometheusrules.yaml`](prometheusrules.yaml) adds `LoggingRecordsToErrorOutput` for a case those alerts miss: a record that OpenSearch rejects (for example a mapping conflict) raises no error, so `fluentd_output_status_num_errors` does not move and `FluentdOutputError` stays quiet. fluentd sends the record, like records rejected by a parser filter, to the [`errors`](errors-cluster-output.yml) ClusterOutput instead.
-
-The rule matches `plugin_id="main-fluentd-error"`, the id the operator gives to the `errorOutputRef` output. If an operator upgrade changes that id, update the rule.
+- [`prometheusrules.yaml`](prometheusrules.yaml): `LoggingRecordsToErrorOutput`
