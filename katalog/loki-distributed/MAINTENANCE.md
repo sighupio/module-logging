@@ -39,3 +39,9 @@ The following are handled by helm values in `MAINTENANCE.values.yaml` (no manual
 - `monitoring.serviceMonitor.enabled: true` — chart generates the ServiceMonitor natively
 
 All components follow the `loki-distributed` naming to maintain compatibility with existing resources.
+
+## Alerts
+
+These alerts are custom-made for this module, there is no upstream to update them from. Keep them when upgrading:
+
+- [`prometheusrules.yaml`](prometheusrules.yaml): `LoggingLokiNotReceiving`, `LoggingLokiDiscarding`, `LoggingLokiFlushFailures`

@@ -1,0 +1,43 @@
+# Copyright (c) 2017-present SIGHUP s.r.l All rights reserved.
+# Use of this source code is governed by a BSD-style
+# license that can be found in the LICENSE file.
+
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  labels:
+    prometheus: k8s
+    role: alert-rules
+  name: loki-delivery-rules
+  namespace: logging
+spec:
+  groups:
+    - name: loki-delivery
+      rules:
+        # Needs the Loki metrics in Prometheus; stays quiet while fluentd retries a Loki outage.
+        - alert: LoggingLokiNotReceiving
+          expr: 'sum(rate(fluentd_output_status_write_count{type="loki"}[15m])) > 0 unless (sum(rate(loki_distributor_lines_received_total[15m])) > 0 or absent(loki_distributor_lines_received_total) or max(fluentd_output_status_retry_count{type="loki"}) > 0)'
+          for: 15m
+          labels:
+            severity: critical
+          annotations:
+            summary: fluentd writes to Loki but Loki receives no log lines
+            description: "fluentd keeps writing to Loki, but Loki received no line in the last 15 minutes, so logs are dropped. Look for failed to write post warnings in the fluentd logs."
+        # 429 reasons are excluded: fluentd retries them and FluentdRetry already fires.
+        - alert: LoggingLokiDiscarding
+          expr: 'sum by (tenant, reason) (rate(loki_discarded_samples_total{reason!~"rate_limited|per_stream_rate_limit|stream_limit"}[15m])) > 0'
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: Loki discards log lines of tenant {{ $labels.tenant }} (reason {{ $labels.reason }})
+            description: "Loki has been discarding log lines of tenant {{ $labels.tenant }} for 15 minutes (reason {{ $labels.reason }}). fluentd does not retry them, so they are lost. Check the Loki limits and the lines sent."
+        - alert: LoggingLokiFlushFailures
+          expr: 'sum by (pod) (rate(loki_ingester_chunks_flush_failures_total[5m])) > 0'
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: Loki ingester {{ $labels.pod }} fails to flush chunks to the object storage
+            description: "The Loki ingester {{ $labels.pod }} has been failing to write chunks to the object storage for 15 minutes. Those logs stay only in the ingester. Check the ingester logs and the object storage."
