@@ -28,3 +28,6 @@ The included Grafana dashboard has been taken from: <https://raw.githubuserconte
 These alerts are custom-made for this module, there is no upstream to update them from. Keep them when upgrading:
 
 - [`prometheusrules.yaml`](prometheusrules.yaml): `LoggingRecordsToErrorOutput`
+- [`configs/audit/prometheusrules.yaml`](../configs/audit/prometheusrules.yaml): `LoggingFlowSilent`
+- [`configs/systemd/common/prometheusrules.yaml`](../configs/systemd/common/prometheusrules.yaml): `LoggingFlowSilent`
+- [`configs/systemd/etcd/prometheusrules.yaml`](../configs/systemd/etcd/prometheusrules.yaml): `LoggingFlowSilent`

@@ -1,0 +1,26 @@
+# Copyright (c) 2017-present SIGHUP s.r.l All rights reserved.
+# Use of this source code is governed by a BSD-style
+# license that can be found in the LICENSE file.
+
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  labels:
+    prometheus: k8s
+    role: alert-rules
+  name: systemd-etcd-flow-rules
+  namespace: logging
+spec:
+  groups:
+    - name: systemd-etcd-flow
+      rules:
+        - alert: LoggingFlowSilent
+          expr: '(sum(rate(fluentd_router_records_total{id="flow:logging:systemd-etcd"}[1h])) or vector(0)) == 0 and on() count(kube_pod_info{namespace="logging",pod=~"systemd-etcd-host-tailer-.*"}) > 0'
+          for: 1h
+          labels:
+            severity: info
+            flow: systemd-etcd
+          annotations:
+            summary: The systemd-etcd flow received no records in the last hour
+            description: "The systemd-etcd tailer pods are running, but the systemd-etcd flow received no record in the last hour. Check the flow selector. Expected where etcd does not run as the etcd.service systemd unit."

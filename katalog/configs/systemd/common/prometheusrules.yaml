@@ -1,0 +1,26 @@
+# Copyright (c) 2017-present SIGHUP s.r.l All rights reserved.
+# Use of this source code is governed by a BSD-style
+# license that can be found in the LICENSE file.
+
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  labels:
+    prometheus: k8s
+    role: alert-rules
+  name: systemd-common-flow-rules
+  namespace: logging
+spec:
+  groups:
+    - name: systemd-common-flow
+      rules:
+        - alert: LoggingFlowSilent
+          expr: '(sum(rate(fluentd_router_records_total{id="flow:logging:systemd-common"}[1h])) or vector(0)) == 0 and on() count(kube_pod_info{namespace="logging",pod=~"systemd-common-host-tailer-.*"}) > 0'
+          for: 1h
+          labels:
+            severity: warning
+            flow: systemd-common
+          annotations:
+            summary: The systemd-common flow received no records in the last hour
+            description: "The systemd-common tailer pods are running, but the systemd-common flow received no record in the last hour. Check that the flow selector matches the systemd-common-host-tailer pods."

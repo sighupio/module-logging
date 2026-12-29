@@ -10,5 +10,6 @@ resources:
   - hosttrailer.yml
   - output.yml
   - flow.yml
+  - prometheusrules.yaml
 
 namespace: logging

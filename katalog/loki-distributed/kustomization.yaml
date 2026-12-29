@@ -9,6 +9,7 @@ resources:
   - datasource
   - deploy.yaml
   - dashboard-loki-operational.yaml
+  - prometheusrules.yaml
 generatorOptions:
   disableNameSuffixHash: true
 secretGenerator:
